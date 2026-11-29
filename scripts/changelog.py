@@ -26,8 +26,8 @@ def commits():
     return [(sha, subject) for sha, subject in entries if not any(sha.startswith(g) for g in gone)]
 
 
-PLATFORMS = {"mac": "Mac", "windows": "Windows", "android": "Android", "linux": "Linux", "site": "Website"}
-UNSHIPPED = {"ios"}
+PLATFORMS = {"mac": "Mac", "windows": "Windows", "android": "Android", "linux": "Linux", "ios": "iOS", "site": "Website"}
+UNSHIPPED = set()
 
 
 def platforms(scope):
@@ -38,8 +38,14 @@ def platforms(scope):
     return names or ["Mac"]
 
 
+def shipped_before(name):
+    path = os.path.join(ROOT, "CHANGELOG.md")
+    return os.path.exists(path) and re.search(rf"^### {name}$", open(path, encoding="utf-8").read(), re.M) is not None
+
+
 def section(version, summary, entries=None):
     groups = {name: {"New": [], "Fixed": []} for name in PLATFORMS.values()}
+    first = {name for name in PLATFORMS.values() if name != "Website" and not shipped_before(name)}
     for sha, subject in commits() if entries is None else entries:
         m = SUBJECT.match(subject)
         if not m:
@@ -47,6 +53,8 @@ def section(version, summary, entries=None):
         kind, scope, text = m.groups()
         line = f"- {text[0].upper() + text[1:]} ([{sha[:7]}]({REPO}/commit/{sha}))"
         for name in platforms(scope):
+            if kind != "feat" and name in first:
+                continue
             groups[name]["New" if kind == "feat" else "Fixed"].append(line)
     lines = [f"## {version} — {datetime.date.today().isoformat()}", ""]
     if summary:
