@@ -2,10 +2,26 @@
   {
     "version": "1.11.0",
     "date": null,
-    "title": "Mac 版通过 Apple 公证",
-    "summary": "Mac 版有了正式签名并通过 Apple 公证，下载后双击就能打开，不用再去系统设置里点仍要打开。",
+    "title": "iPhone 版公开测试，Mac 版通过公证",
+    "summary": "iPhone 和 iPad 版开始公开测试，用 TestFlight 就能装，还能听 X Space 等别的 app。Mac 版通过 Apple 公证，下载后双击就能打开。",
     "image": null,
     "items": [
+      {
+        "kind": "new",
+        "platforms": [
+          "ios"
+        ],
+        "title": "iPhone 和 iPad 版开始公开测试，用 TestFlight 就能装。",
+        "text": "需要 iOS 26 以上。在手机上识别，不填 key 也有翻译字幕；能听会议室、面对面同声传译、导入录音或视频，会议记录和电脑版通用。灵动岛、操作按钮、控制中心和 Siri 都能开始听。"
+      },
+      {
+        "kind": "new",
+        "platforms": [
+          "ios"
+        ],
+        "title": "iPhone 上能听 X Space 等别的 app 放出的声音。",
+        "text": "在声音来源里选“手机里的声音”，或者别的 app 占了麦克风时点“改听手机里的声音”，开一次屏幕广播就行，字幕浮在画中画小窗里。开了回声消除的通话 app 听不到，你自己在 Space 里说的话也听不到。"
+      },
       {
         "kind": "improved",
         "platforms": [

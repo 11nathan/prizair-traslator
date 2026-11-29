@@ -565,6 +565,9 @@ h2.big { margin: 0 0 14px; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.2
 .apkcard { display: none; }
 .os-android .apkcard { display: flex; }
 .os-android .sendcard.phone { display: none !important; }
+.ioscard { display: none; }
+.os-ios .ioscard { display: flex; }
+.os-ios .sendcard.phone { display: none !important; }
 
 .ptabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .ptabs button { min-height: 44px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }

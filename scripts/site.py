@@ -15,6 +15,8 @@ SITE = (os.environ.get("SITE_URL") or "https://cicada.indaloop.app/").rstrip("/"
 REPO = "https://github.com/wquguru/cicada"
 DOWNLOAD = REPO + "/releases/latest"
 PLATFORMS = ["mac", "windows", "linux", "android"]
+ALL_PLATFORMS = PLATFORMS + ["ios"]
+TESTFLIGHT = "https://testflight.apple.com/join/6qzpqJQf"
 ASSETS = {
     "mac": {"dmg": "Cicada-{v}-macOS-AppleSilicon.dmg", "zip": "Cicada-{v}-macOS-AppleSilicon.zip",
             "intel": "Cicada-{v}-macOS-Intel.dmg"},
@@ -123,15 +125,18 @@ def downloads(released):
     return out
 
 
-PLATFORM_NAMES = {"mac": "Mac", "windows": "Windows", "linux": "Linux", "android": "Android"}
+PLATFORM_NAMES = {"mac": "Mac", "windows": "Windows", "linux": "Linux", "android": "Android", "ios": "iPhone · iPad"}
 
 
-def download_cards(t, dl):
+def download_cards(t, dl, version):
     arrow = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M5 20h14"/></svg>')
     cards = []
-    for p in PLATFORMS:
-        if p in dl:
+    for p in ALL_PLATFORMS:
+        if p == "ios":
+            acts = f'<a class="btn btn-dark" href="{TESTFLIGHT}">{t["dlp_ios_btn"]}</a>'
+            ver = f'<span class="dlver">{t["version"]} {version}</span>'
+        elif p in dl:
             v, urls = dl[p]
             if p == "mac":
                 acts = (f'<a class="btn btn-orange" href="{urls["dmg"]}">{arrow}{t["dlp_mac_btn"]}</a>'
@@ -194,8 +199,8 @@ def main():
     latest = released[0]
     for r in log:
         for i in r["items"]:
-            if not set(i.get("platforms") or ()) <= set(PLATFORMS) or not i.get("platforms"):
-                sys.exit(f"site.py: changelog.json {r['version']} “{i['title']}”: platforms must be some of {PLATFORMS}")
+            if not set(i.get("platforms") or ()) <= set(ALL_PLATFORMS) or not i.get("platforms"):
+                sys.exit(f"site.py: changelog.json {r['version']} “{i['title']}”: platforms must be some of {ALL_PLATFORMS}")
     dl = downloads(released)
     mac_dl = dl["mac"][1]["dmg"] if "mac" in dl else DOWNLOAD
     common = {"SITE": SITE, "REPO": REPO, "DOWNLOAD": mac_dl, "VERSION": latest["version"], "REV": rev(),
@@ -236,7 +241,8 @@ def main():
             hreflang += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}en/{kind}">'
         primary = {"mac": "dmg", "windows": "x64", "linux": "tar", "android": "apk"}
         dl_json = {p: {"url": dl[p][1][primary[p]], "label": t["dl_" + p]} for p in PLATFORMS if p in dl}
-        v = dict(common, ROOT=root, HOME=root + prefix, LANG=code,
+        dl_json["ios"] = {"url": TESTFLIGHT, "label": t["dl_ios"]}
+        v = dict(common, TESTFLIGHT=TESTFLIGHT, ROOT=root, HOME=root + prefix, LANG=code,
                  DOWNLOAD_PAGE=root + prefix + "download/", DL_JSON=json.dumps(dl_json, ensure_ascii=False),
                  DOWNLOAD_CURRENT=' aria-current="page"' if current == "download" else "",
                  OG_IMAGE=SITE + ("og.png" if code == "zh" else f"og-{code}.png"),
@@ -278,7 +284,7 @@ def main():
             "name": "知了 Cicada", "alternateName": ["知了", "Cicada"], "inLanguage": t["html_lang"],
             "description": t["ld_desc"],
             "applicationCategory": "BusinessApplication",
-            "operatingSystem": ["macOS 14.4", "Windows 10", "Ubuntu 22.04", "Android 10"],
+            "operatingSystem": ["macOS 14.4", "Windows 10", "Ubuntu 22.04", "Android 10", "iOS 26"],
             "softwareVersion": latest["version"], "url": SITE + prefix, "downloadUrl": DOWNLOAD,
             "image": SITE + "icon.png", "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -308,7 +314,7 @@ def main():
             "FAQ": faq, "FAQLD": json.dumps(faq_ld, ensure_ascii=False).replace("</", "<\\/"),
             "JSONLD": json.dumps(app_ld, ensure_ascii=False).replace("</", "<\\/")})
         page("download.html", code, prefix + "download/", {
-            "CARDS": download_cards(t, dl), "CMP": compare_table(t)}, current="download")
+            "CARDS": download_cards(t, dl, latest["version"]), "CMP": compare_table(t)}, current="download")
         page("privacy.html", code, prefix + "privacy/", {
             "ITEMS": "".join(f"<h2>{e(h)}</h2><p>{e(x)}</p>" for h, x in t["privacy_items"])})
         howto = {"@context": "https://schema.org", "@type": "HowTo", "name": t["start_h1"], "inLanguage": t["html_lang"],
@@ -324,10 +330,10 @@ def main():
     filters = f'<button type="button" data-kind="all" aria-pressed="true">全部<span>{sum(counts.values())}</span></button>'
     filters += "".join(f'<button type="button" data-kind="{k}" aria-pressed="false">{n}<span>{counts[k]}</span></button>'
                        for k, n in KINDS)
-    pcounts = {p: sum(1 for r in log for i in r["items"] if p in i["platforms"]) for p in PLATFORMS}
+    pcounts = {p: sum(1 for r in log for i in r["items"] if p in i["platforms"]) for p in ALL_PLATFORMS}
     pfilters = '<button type="button" data-platform="all" aria-pressed="true">全部平台</button>'
     pfilters += "".join(f'<button type="button" data-platform="{p}" aria-pressed="false">{PLATFORM_NAMES[p]}<span>{pcounts[p]}</span></button>'
-                        for p in PLATFORMS)
+                        for p in ALL_PLATFORMS)
     versions = "".join(f'<a href="#{anchor(r["version"])}"><b>{r["version"]}</b>'
                        f'<span>{r["date"] or "即将发布"}</span></a>' for r in log)
     crumbs_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
