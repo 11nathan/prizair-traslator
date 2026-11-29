@@ -635,6 +635,7 @@ public sealed class LingClient
             if (kind.Contains("event-stream") || c.IsLing)
             {
                 using var reader = new StreamReader(stream);
+                string? other = null;
                 while (true)
                 {
                     string? line;
@@ -643,9 +644,14 @@ public sealed class LingClient
                     if (line is null) break;
                     var pcm = SpeechChunk(line, out var done);
                     if (done) break;
-                    if (pcm is null) continue;
+                    if (pcm is null) { if (other is null && line.StartsWith("data:")) other = line; continue; }
                     if (chunks++ == 0) Log.Debug($"ai {c.Provider.Id}: Speak first audio {(int)(DateTime.UtcNow - started).TotalMilliseconds} ms");
                     yield return pcm;
+                }
+                if (chunks == 0)
+                {
+                    Log.Debug($"ai {c.Provider.Id}: voice reply had no audio{(other is null ? "" : ": " + other[..Math.Min(other.Length, 200)])}");
+                    throw new LingException(LingException.Kind.Parse);
                 }
             }
             else if (kind.Contains("json"))
