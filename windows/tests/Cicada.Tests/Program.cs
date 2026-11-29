@@ -2853,7 +2853,6 @@ static class Tests
         var old = LingClient.Spacing; LingClient.Spacing = 0;
         try
         {
-            // Ling's 200 with an error event and no audio, then a real one.
             int n = 0;
             var flaky = new Service((_, _) => new HttpResponseMessage(HttpStatusCode.OK)
             {
@@ -2865,7 +2864,6 @@ static class Tests
             var engine = new SpeakEngine(ling, new Translator(ling), new SessionStore(), s, () => "ja", () => null, voice);
             Check(await engine.Voice("はい", "ja", new Sink()), "spoken");
             Equal(("ming", 2, 0), (engine.LastVoice, flaky.Sent.Count, voice.Calls), "by Ming on the second try, Windows not asked");
-            // Never any audio: two tries, then Windows' voice.
             var empty = new Service((_, _) => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("data: {\"type\":\"speech.audio.done\"}\n\n", System.Text.Encoding.UTF8, "text/event-stream") });
             var (ling2, s2) = Using(empty, "ling");
             s2.SpeakVoices["ja"] = "ming:UK_George";

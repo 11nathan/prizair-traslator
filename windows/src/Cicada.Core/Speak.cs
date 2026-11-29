@@ -220,9 +220,6 @@ public sealed class SpeakEngine
         {
             int chunks = 0;
             var voice = reference is null ? id[prefix.Length..] : null;
-            // Ling now and then answers a short line with no audio: one more try before Windows' voice,
-            // which may not have the language at all. A refused key or a 429 won't change in a second,
-            // and a timeout already kept the room waiting 20 s.
             for (int attempt = 1; attempt <= 2 && chunks == 0; attempt++)
             {
                 try

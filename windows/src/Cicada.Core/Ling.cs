@@ -648,8 +648,6 @@ public sealed class LingClient
                     if (chunks++ == 0) Log.Debug($"ai {c.Provider.Id}: Speak first audio {(int)(DateTime.UtcNow - started).TotalMilliseconds} ms");
                     yield return pcm;
                 }
-                // A 200 that carried no audio (an error event inside the stream, or nothing at all) is a
-                // failure, not silence: the caller tries again or says so, and the log shows what came.
                 if (chunks == 0)
                 {
                     Log.Debug($"ai {c.Provider.Id}: voice reply had no audio{(other is null ? "" : ": " + other[..Math.Min(other.Length, 200)])}");
