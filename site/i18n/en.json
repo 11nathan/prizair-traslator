@@ -561,5 +561,45 @@
   "share_js_chapters_lines": "Chapters and dialogue",
   "share_js_show_src": "Show original",
   "share_js_expand_all": "Open all dialogue",
-  "share_js_collapse_all": "Close all"
+  "share_js_collapse_all": "Close all",
+  "privacy_title": "Privacy policy · Cicada",
+  "privacy_desc": "Cicada collects no personal information, and meeting records stay on your own devices. Here is where sound and text go.",
+  "privacy_h1": "Privacy policy",
+  "privacy_lead": "Cicada has no accounts, no analytics and no ads. Meeting records stay on your own devices.",
+  "privacy_items": [
+    [
+      "Sound",
+      "On a Mac with Apple silicon, an iPhone or an iPad, speech becomes text on the device and the sound never leaves it. On an Intel Mac, Windows, Linux and Android, or when you hand recognition to an AI service in Settings, the sound is sent in short pieces to the AI service you picked. When interpreting, the sentences you say while holding the talk key go to the AI service to be translated and spoken."
+    ],
+    [
+      "Text",
+      "The recognized text goes to a translation service for the subtitles: Google Translate without a key, or the AI service you picked (Ling, OpenRouter, ZenMux or your own) with one. Notes are written by the AI service you picked. These services handle what they receive under their own privacy policies."
+    ],
+    [
+      "Meeting records and recordings",
+      "Transcripts, notes and recordings stay on your device, or in a folder you chose. We never receive them and cannot see them."
+    ],
+    [
+      "AI keys",
+      "A key you enter is kept on the device in a file only Cicada can read, and is used only to call that AI service. It is never sent to us, logged or exported."
+    ],
+    [
+      "The phone's sound (iPhone, iPad)",
+      "When Cicada listens to other apps through a screen broadcast, its extension only passes the sound those apps play to Cicada, and it stays on the phone. The screen image is neither kept nor sent anywhere."
+    ],
+    [
+      "Sharing a meeting",
+      "Only when you share a meeting is it uploaded to cicada.indaloop.app to make a link. When the link expires or you turn it off, the content is deleted. Uploads are checked automatically to prevent abuse."
+    ],
+    [
+      "Update checks",
+      "The Mac, Windows, Linux and Android apps check GitHub for new versions."
+    ],
+    [
+      "Contact",
+      "Questions: hello@wqu.guru."
+    ]
+  ],
+  "privacy_updated": "Updated November 29, 2026",
+  "f_privacy": "Privacy"
 }

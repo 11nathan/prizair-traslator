@@ -309,6 +309,8 @@ def main():
             "JSONLD": json.dumps(app_ld, ensure_ascii=False).replace("</", "<\\/")})
         page("download.html", code, prefix + "download/", {
             "CARDS": download_cards(t, dl), "CMP": compare_table(t)}, current="download")
+        page("privacy.html", code, prefix + "privacy/", {
+            "ITEMS": "".join(f"<h2>{e(h)}</h2><p>{e(x)}</p>" for h, x in t["privacy_items"])})
         howto = {"@context": "https://schema.org", "@type": "HowTo", "name": t["start_h1"], "inLanguage": t["html_lang"],
                  "description": t["start_desc"], "totalTime": "PT5M",
                  "step": [{"@type": "HowToStep", "position": i + 1, "name": t[k]} for i, k in enumerate(["s1_h", "s2_h", "s3_h"])]}
