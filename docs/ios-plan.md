@@ -83,7 +83,7 @@ iOS 新写：
 | **M1 跑起来**（已完成） | `ios/` 骨架、构建脚本、模拟器里能启动；会议记录列表和详情读 Mac 生成的 `session.json`；`scripts/strings.py` 也扫 `ios/` | iPhone 和 iPad 模拟器截图和设计稿对得上 |
 | **M2 听会议室**（模拟器里已完成） | 麦克风 → 字幕 → 纪要 → 存记录；引导、设置、Ling key | 模拟器里放示例会议，字幕和纪要跟上；生成的记录 Mac 能打开 |
 | **M3 说和导入**（模拟器里已完成） | 面对面同声传译、导入录音或视频、导出 | 导入 `sample.m4a` 得到和 Mac 一致的记录；按住说话能念出译文 |
-| **M4 能发布**（TestFlight 内部测试已通，差真机验证） | 实时活动和灵动岛、App Intents、四种界面语言、TestFlight；`scripts/changelog.py` 加 `(ios)` 分组 | 一台没装过的 iPhone 从 TestFlight 装上到第一次出字幕顺利走完 |
+| **M4 能发布**（1.11.0 起公开测试：TestFlight 公开链接 https://testflight.apple.com/join/6qzpqJQf，组 Public；下一步上 App Store） | 实时活动和灵动岛、App Intents、四种界面语言、TestFlight；`scripts/changelog.py` 加 `(ios)` 分组 | 一台没装过的 iPhone 从 TestFlight 装上到第一次出字幕顺利走完 |
 
 ## 风险
 

@@ -14,8 +14,8 @@
 **更远**
 - **实时变声**。不翻译，只把你的声音换成另一个声音送进会议，边说边换，不用按住说话。现在把“我说”和“对方听到”设成同一种语言也能换声音，但要先识别成文字再念出来，松开后才有声音，语气也会丢。
 - **Android 上架应用商店**。1.1.0 起 Android 版从官网下载 APK 安装，之后上架应用商店，不用再放开“安装未知应用”。
-- **iPhone / iPad 版**。系统不允许采集其他 app 的声音，所以先做听会议室（用麦克风听现场）、面对面互译和会议记录。
+- **iPhone / iPad 版上架 App Store**。1.11.0 起 iPhone 和 iPad 版在 [TestFlight](https://testflight.apple.com/join/6qzpqJQf) 公开测试：用麦克风听现场，也能通过屏幕广播听其他 app，能面对面互译、留会议记录。之后上架 App Store。
 
-Windows、Linux 和 Android 版在 1.1.0 发布，见各自目录里的 README。
+Windows、Linux 和 Android 版在 1.1.0 发布（见各自目录里的 README），iPhone 和 iPad 版在 1.11.0 发布。
 
 回到 [README](../README.zh-CN.md)。
