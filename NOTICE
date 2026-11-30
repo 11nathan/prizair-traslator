@@ -1,0 +1,12 @@
+Prizair Traslator
+Copyright 2026 Prizair for modifications.
+
+Derived from Cicada (知了), copyright 2026 Cicada contributors.
+https://github.com/wquguru/cicada
+Distributed under the Apache License, Version 2.0. See LICENSE.
+
+The bundled WeSpeaker ResNet34-LM (VoxCeleb) speaker model is distributed
+under Creative Commons Attribution 4.0. See Resources/models/ and the
+upstream project for attribution.
+https://github.com/wenet-e2e/wespeaker
+https://creativecommons.org/licenses/by/4.0/

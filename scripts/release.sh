@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Prizair. Original copyright and Apache-2.0 license apply.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -6,6 +7,10 @@ VERSION=${1:?usage: scripts/release.sh <version, e.g. 1.0.1>}
 TAG="v$VERSION"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must look like 1.2.3" >&2; exit 1; }
 [[ -z "$(git status --porcelain)" ]] || { echo "working tree is not clean" >&2; exit 1; }
+case "$(git remote get-url --push origin)" in
+  https://github.com/11nathan/prizair-traslator|https://github.com/11nathan/prizair-traslator.git|git@github.com:11nathan/prizair-traslator.git) ;;
+  *) echo "origin must point to 11nathan/prizair-traslator" >&2; exit 1 ;;
+esac
 git fetch -q origin main --tags
 git merge-base --is-ancestor origin/main HEAD || { echo "HEAD is behind origin/main: rebase first" >&2; exit 1; }
 git rev-parse -q --verify "refs/tags/$TAG" >/dev/null && { echo "tag $TAG exists here: git tag -d $TAG" >&2; exit 1; }
@@ -33,11 +38,11 @@ PY
 git add CHANGELOG.md VERSION site/changelog.json
 git commit -q --allow-empty -m "chore: release $TAG"
 trap - ERR
-git tag -a "$TAG" -m "Cicada $VERSION"
+git tag -a "$TAG" -m "Prizair Traslator $VERSION"
 if ! git push --atomic origin HEAD:main "$TAG"; then
   git tag -d "$TAG" >/dev/null
   git reset -q --keep HEAD~1
   echo "push rejected (main moved): rebase on origin/main and run again" >&2
   exit 1
 fi
-echo "Pushed $TAG ($(git rev-parse --short HEAD)); follow it at https://github.com/wquguru/cicada/actions/workflows/release.yml, then try the draft and scripts/publish-release.sh $VERSION"
+echo "Pushed $TAG ($(git rev-parse --short HEAD)); follow it at https://github.com/11nathan/prizair-traslator/actions/workflows/release.yml, then try the draft and scripts/publish-release.sh $VERSION"

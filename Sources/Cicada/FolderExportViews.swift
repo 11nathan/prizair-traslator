@@ -1,3 +1,4 @@
+// Modified by Prizair. Original copyright and Apache-2.0 license apply.
 import AppKit
 import SwiftUI
 
@@ -98,10 +99,10 @@ struct FolderChoice: View {
         self.current = current
         self.done = done
         var options: [(String, String?, URL?)] = FolderExportFormat.obsidianVaults.prefix(3).map {
-            (L("Obsidian 库「\($0.lastPathComponent)」"), L("在库里新建 Cicada 文件夹"), $0.appendingPathComponent("Cicada", isDirectory: true))
+            (L("Obsidian 库「\($0.lastPathComponent)」"), L("在库里新建 Cicada 文件夹"), $0.appendingPathComponent("Prizair Traslator", isDirectory: true))
         }
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        options.append((FileManager.default.displayName(atPath: documents.path) + " › Cicada", nil, documents.appendingPathComponent("Cicada", isDirectory: true)))
+        options.append((FileManager.default.displayName(atPath: documents.path) + " › Prizair Traslator", nil, documents.appendingPathComponent("Prizair Traslator", isDirectory: true)))
         options.append((L("其他文件夹…"), nil, nil))
         self.options = options
     }
