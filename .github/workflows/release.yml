@@ -1,3 +1,4 @@
+# Modified by Prizair. Original copyright and Apache-2.0 license apply.
 name: release
 
 # One tag, one version for every platform (VERSION), and every release builds and attaches all of
@@ -97,13 +98,13 @@ jobs:
           NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER_ID }}
       - name: Check Gatekeeper accepts the packages
         run: |
-          for f in build/Cicada-*.dmg; do spctl -a -t open --context context:primary-signature -v "$f"; done
+          for f in build/Prizair-Traslator-*.dmg; do spctl -a -t open --context context:primary-signature -v "$f"; done
       - uses: actions/upload-artifact@v4
         with:
           name: mac
           path: |
-            build/Cicada-*.dmg
-            build/Cicada-*.zip
+            build/Prizair-Traslator-*.dmg
+            build/Prizair-Traslator-*.zip
 
   windows:
     needs: plan
@@ -276,7 +277,7 @@ jobs:
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" --notes-file notes.md
           else
-            gh release create "$TAG" dist/* --draft --title "知了 Cicada ${TAG#v}" --notes-file notes.md
+            gh release create "$TAG" dist/* --draft --title "Prizair Traslator ${TAG#v}" --notes-file notes.md
             echo "::notice::Draft $TAG is ready: try its files, then scripts/publish-release.sh ${TAG#v}"
           fi
         env:
