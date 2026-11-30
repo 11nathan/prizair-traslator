@@ -1,104 +1,8 @@
+// Modified by Prizair. Original copyright and Apache-2.0 license apply.
 import AppKit
 import AVFoundation
 import SwiftUI
-
-// MARK: - Brand mark (logo B: a cicada's eyes and wings peeking over a white subtitle card)
-
-enum CicadaLogo {
-    static let orange = rgb(0xE8552B)
-    static let ink = rgb(0x15171C)
-    static let white = CGColor(gray: 1, alpha: 1)
-
-    static func rgb(_ hex: UInt32, _ alpha: CGFloat = 1) -> CGColor {
-        CGColor(srgbRed: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
-                blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
-    }
-    static func gradient(_ stops: [(UInt32, CGFloat)], at locations: [CGFloat]) -> CGGradient {
-        CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: stops.map { rgb($0.0, $0.1) } as CFArray,
-                   locations: locations)!
-    }
-    static func circle(_ c: CGContext, _ x: CGFloat, _ y: CGFloat, _ r: CGFloat) {
-        c.addEllipse(in: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r))
-    }
-    static func wings(_ c: CGContext) {
-        c.move(to: CGPoint(x: 21, y: 42)); c.addQuadCurve(to: CGPoint(x: 44, y: 27), control: CGPoint(x: 26, y: 17))
-        c.move(to: CGPoint(x: 78, y: 39)); c.addQuadCurve(to: CGPoint(x: 55, y: 25), control: CGPoint(x: 73, y: 14))
-    }
-    static let eyes: [(CGFloat, CGFloat)] = [(36, 51), (63, 49)]
-    static func tilt(_ c: CGContext) {
-        c.translateBy(x: 50, y: 70); c.rotate(by: -5 * .pi / 180); c.translateBy(x: -50, y: -70)
-    }
-
-    static func drawIcon(_ c: CGContext, unit: CGFloat) {
-        c.saveGState()
-        c.addPath(CGPath(roundedRect: CGRect(x: 0, y: 0, width: 100, height: 100), cornerWidth: 23, cornerHeight: 23, transform: nil))
-        c.clip()
-        c.drawLinearGradient(gradient([(0xF57447, 1), (0xDC461C, 1)], at: [0, 1]),
-                             start: .zero, end: CGPoint(x: 100, y: 100), options: [])
-        c.drawLinearGradient(gradient([(0xFFFFFF, 0.2), (0xFFFFFF, 0)], at: [0, 1]),
-                             start: .zero, end: CGPoint(x: 0, y: 50), options: [])
-        c.setLineCap(.round)
-        c.setStrokeColor(white); c.setLineWidth(5.5); wings(c); c.strokePath()
-
-        let eyeShade = gradient([(0x3A3E48, 1), (0x0E0F12, 1)], at: [0, 1])
-        for (x, y) in eyes {
-            c.saveGState(); circle(c, x, y, 12.5); c.clip()
-            let centre = CGPoint(x: x - 3.75, y: y - 6.25)
-            c.drawRadialGradient(eyeShade, startCenter: centre, startRadius: 0, endCenter: centre, endRadius: 22.5,
-                                 options: [.drawsAfterEndLocation])
-            c.restoreGState()
-            c.setStrokeColor(white); c.setLineWidth(5); circle(c, x, y, 12.5); c.strokePath()
-            c.setFillColor(white); circle(c, x, y, 8.4); c.fillPath()
-            c.setFillColor(ink); circle(c, x + 2, y + 2.2, 4.7); c.fillPath()
-            c.setFillColor(white); circle(c, x + 3.5, y + 0.6, 1.5); c.fillPath()
-        }
-
-        c.saveGState()
-        tilt(c)
-        let card = CGPath(roundedRect: CGRect(x: 9, y: 60, width: 104, height: 56), cornerWidth: 12, cornerHeight: 12, transform: nil)
-        c.saveGState()
-        c.setShadow(offset: CGSize(width: 0, height: unit), blur: 4 * unit, color: rgb(0x7A1E05, 0.3))
-        c.setFillColor(white); c.addPath(card); c.fillPath()
-        c.restoreGState()
-        c.saveGState(); c.addPath(card); c.clip()
-        c.drawLinearGradient(gradient([(0xFFFFFF, 1), (0xF1EEEC, 1)], at: [0, 1]),
-                             start: CGPoint(x: 0, y: 60), end: CGPoint(x: 0, y: 116), options: [])
-        c.restoreGState()
-        c.saveGState(); c.addPath(card); c.setLineWidth(2); c.replacePathWithStrokedPath(); c.clip()
-        c.drawLinearGradient(gradient([(0xFFC9B4, 1), (0xFFFFFF, 1), (0xFFE3A8, 1)], at: [0, 0.5, 1]),
-                             start: CGPoint(x: 9, y: 0), end: CGPoint(x: 113, y: 0), options: [])
-        c.restoreGState()
-        c.setLineWidth(5.4)
-        c.setStrokeColor(ink); c.move(to: CGPoint(x: 22, y: 75)); c.addLine(to: CGPoint(x: 72, y: 75)); c.strokePath()
-        c.setStrokeColor(orange); c.move(to: CGPoint(x: 22, y: 86)); c.addLine(to: CGPoint(x: 49, y: 86)); c.strokePath()
-        c.restoreGState()
-        c.restoreGState()
-    }
-
-    static func drawTemplate(_ c: CGContext, color: CGColor) {
-        c.setLineCap(.round)
-        c.setStrokeColor(color); c.setLineWidth(6.5); wings(c); c.strokePath()
-        c.setFillColor(color)
-        for (x, y) in eyes { circle(c, x, y, 12.5) }
-        c.fillPath()
-        c.saveGState()
-        tilt(c)
-        let card = CGPath(roundedRect: CGRect(x: 10, y: 60, width: 80, height: 30), cornerWidth: 9, cornerHeight: 9, transform: nil)
-        c.setBlendMode(.clear); c.setLineWidth(9); c.addPath(card); c.strokePath(); c.setBlendMode(.normal)
-        c.addPath(card); c.fillPath()
-        c.setBlendMode(.clear); c.setLineWidth(6)
-        c.move(to: CGPoint(x: 22, y: 70.5)); c.addLine(to: CGPoint(x: 72, y: 70.5))
-        c.move(to: CGPoint(x: 22, y: 80.5)); c.addLine(to: CGPoint(x: 49, y: 80.5))
-        c.strokePath()
-        c.restoreGState()
-        c.setBlendMode(.clear)
-        for (x, y) in eyes { circle(c, x, y, 8.4) }
-        c.fillPath()
-        c.setBlendMode(.normal)
-        for (x, y) in eyes { circle(c, x + 2, y + 2.2, 4.7) }
-        c.fillPath()
-    }
-}
+import PrizairBrand
 
 struct BrandMark: View {
     var size: CGFloat = 36
@@ -113,10 +17,10 @@ struct BrandMark: View {
 
 enum BrandImage {
     static let mark: NSImage = {
-        NSImage(size: NSSize(width: 100, height: 100), flipped: true) { rect in
+        NSImage(size: NSSize(width: 64, height: 64), flipped: true) { rect in
             guard let c = NSGraphicsContext.current?.cgContext else { return false }
-            c.scaleBy(x: rect.width / 100, y: rect.height / 100)
-            CicadaLogo.drawIcon(c, unit: abs(c.ctm.a))
+            c.scaleBy(x: rect.width / 64, y: rect.height / 64)
+            PrizairMark.draw(in: c)
             return true
         }
     }()
@@ -126,8 +30,9 @@ enum BrandImage {
     static func menuBar(live: Bool, badge: Badge = .none) -> NSImage {
         let img = NSImage(size: NSSize(width: 18, height: 16), flipped: true) { _ in
             guard let c = NSGraphicsContext.current?.cgContext else { return false }
-            c.translateBy(x: 1, y: 0.4); c.scaleBy(x: 0.19, y: 0.19); c.translateBy(x: -8, y: -16)
-            CicadaLogo.drawTemplate(c, color: CGColor(gray: 0, alpha: live ? 1 : 0.4))
+            c.translateBy(x: -2.5, y: -3.5)
+            c.scaleBy(x: 0.32, y: 0.32)
+            PrizairMark.drawSymbol(in: c, color: CGColor(gray: 0, alpha: live ? 1 : 0.4))
             return true
         }
         img.isTemplate = true

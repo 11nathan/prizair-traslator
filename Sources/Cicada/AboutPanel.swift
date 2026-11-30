@@ -1,8 +1,9 @@
+// Modified by Prizair. Original copyright and Apache-2.0 license apply.
 import AppKit
 
 @MainActor
 enum AboutPanel {
-    static let website = URL(string: "https://cicada.indaloop.app/")!
+    static let website = URL(string: "https://prizair.com/")!
     static let issues = UpdateChecker.repository.appendingPathComponent("issues/new")
 
     static func show() {
@@ -29,6 +30,9 @@ enum AboutPanel {
         note[.foregroundColor] = NSColor.secondaryLabelColor
         note[.font] = NSFont.systemFont(ofSize: 10)
         text.append(NSAttributedString(string: "\n" + L("声纹模型：WeSpeaker ResNet34-LM（VoxCeleb），CC BY 4.0"), attributes: note))
+        var origin = note
+        origin[.link] = URL(string: "https://github.com/wquguru/cicada")
+        text.append(NSAttributedString(string: "\nBased on Cicada · Apache 2.0", attributes: origin))
         if let dev = DevBuild.label {
             var secondary = plain
             secondary[.foregroundColor] = NSColor.secondaryLabelColor

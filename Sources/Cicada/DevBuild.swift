@@ -1,3 +1,4 @@
+// Modified by Prizair. Original copyright and Apache-2.0 license apply.
 import Foundation
 
 enum DevBuild {
@@ -8,7 +9,7 @@ enum DevBuild {
 
     static var isDev: Bool { label != nil }
 
-    static var supportFolder: String { isDev ? "LiveSubs Dev" : "LiveSubs" }
+    static var supportFolder: String { isDev ? "Prizair Traslator Dev" : "Prizair Traslator" }
 
     static let channel = ProcessInfo.processInfo.environment["CICADA_DEBUG_CHANNEL"].flatMap { $0.isEmpty ? nil : $0 }
     static var debugChannel: String { "com.wquguru.cicada.debug" + (channel.map { "." + $0 } ?? "") }

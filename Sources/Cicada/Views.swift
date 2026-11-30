@@ -1,3 +1,4 @@
+// Modified by Prizair. Original copyright and Apache-2.0 license apply.
 import AppKit
 import SwiftUI
 
@@ -8,14 +9,14 @@ enum Palette {
     static let secondary = Color(red: 0.353, green: 0.373, blue: 0.42)
     static let tertiary = Color(red: 0.42, green: 0.44, blue: 0.50)
     static let body = Color(red: 0.239, green: 0.255, blue: 0.29)
-    static let link = Color(red: 0.70, green: 0.23, blue: 0.08)
+    static let link = Color(red: 0.312, green: 0.227, blue: 0.682)
     static let mark = Color(red: 1.0, green: 0.906, blue: 0.639)
-    static let accent = Color(red: 0.91, green: 0.33, blue: 0.17)
+    static let accent = Color(red: 0.408, green: 0.314, blue: 0.847)
     static let accentInk = Color(red: 0.70, green: 0.23, blue: 0.08)
-    static let accentPale = Color(red: 0.99, green: 0.93, blue: 0.906)
+    static let accentPale = Color(red: 0.941, green: 0.917, blue: 0.991)
     static let fill = Color(red: 0.949, green: 0.953, blue: 0.961)
     static let raised = Color(red: 0.961, green: 0.965, blue: 0.973)
-    static let accentWash = Color(red: 1.0, green: 0.98, blue: 0.973)
+    static let accentWash = Color(red: 0.978, green: 0.969, blue: 1.0)
     static let ok = Color(red: 0.122, green: 0.478, blue: 0.271)
     static let okPale = Color(red: 0.906, green: 0.961, blue: 0.925)
     static let error = Color(red: 0.706, green: 0.137, blue: 0.094)
