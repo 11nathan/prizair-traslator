@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Modified by Prizair. Original copyright and Apache-2.0 license apply. -->
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
@@ -21,13 +22,13 @@
 		</dict>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>Cicada</string>
+	<string>Prizair Traslator</string>
 	<key>CFBundleExecutable</key>
 	<string>Cicada</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.wquguru.cicada</string>
+	<string>com.prizair.traslator</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleLocalizations</key>
@@ -39,7 +40,7 @@
 		<string>ko</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Cicada</string>
+	<string>Prizair Traslator</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -55,7 +56,7 @@
 	<key>LSUIElement</key>
 	<false/>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>Cicada reads the sound your Mac is playing to make live subtitles.</string>
+	<string>Prizair Traslator reads the sound your Mac is playing to make live subtitles.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
 	<string>To save each meeting's notes and transcript into the folder you chose.</string>
 	<key>NSDesktopFolderUsageDescription</key>
@@ -69,12 +70,12 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2026 知了 Cicada</string>
+	<string>© 2026 Prizair. Based on Cicada © 2026 Cicada contributors.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Only to reach the AI server you set up on your local network. Cicada doesn't look for or connect to other devices.</string>
+	<string>Only to reach the AI server you set up on your local network. Prizair Traslator doesn't look for or connect to other devices.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>While you hold the talk key, Cicada uses the microphone to translate what you say into the other side's language. When it listens to a meeting in the room, the microphone hears the people there.</string>
+	<string>While you hold the talk key, Prizair Traslator uses the microphone to translate what you say into the other side's language. When it listens to a meeting in the room, the microphone hears the people there.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Cicada uses speech recognition to turn audio into text.</string>
+	<string>Prizair Traslator uses speech recognition to turn audio into text.</string>
 </dict>
 </plist>
